@@ -1,8 +1,9 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { TOKENS, usePx } from '../config/tokens';
+import { TOKENS, useDp } from '../config/tokens';
 import type { ThemeTokens } from '../config/theme';
 
 type Props = {
@@ -14,12 +15,13 @@ type Props = {
 
 export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
   const isDark = theme.pageBg === '#202020';
-  const px = usePx();
-  const barH = px(TOKENS.bottomBar.heightPx);
-  const btnDp = px(TOKENS.bottomBar.buttonSizePx);
-  const agentW = px(TOKENS.bottomBar.pillWidthPx);
-  const agentIcon = px(TOKENS.bottomBar.pillIconPx);
-  const iconSize = px(TOKENS.searchCreateIconPx);
+  const dp = useDp();
+  const insets = useSafeAreaInsets();
+  const barH = dp(TOKENS.bottomBar.heightPx);
+  const btnDp = dp(TOKENS.bottomBar.buttonSizePx);
+  const agentW = dp(TOKENS.bottomBar.pillWidthPx);
+  const agentIcon = dp(TOKENS.bottomBar.pillIconPx);
+  const iconSize = dp(TOKENS.searchCreateIconPx);
 
   return (
     <LinearGradient
@@ -28,8 +30,10 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
       style={[
         styles.gradient,
         {
-          height: px(TOKENS.bottomGradientHeightPx),
-          paddingBottom: px(TOKENS.bottomInsetPx),
+          // 渐变高度随底部安全区增长，工具条始终贴导航栏上沿留 4dp（R2-05）
+          height: dp(TOKENS.bottomGradientHeightPx) + insets.bottom,
+          paddingBottom: dp(TOKENS.bottomInsetPx) + insets.bottom,
+          paddingHorizontal: dp(TOKENS.bottomBar.marginHorizontalPx),
         },
       ]}
     >
@@ -38,7 +42,10 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
           styles.toolbar,
           {
             height: barH,
-            marginHorizontal: px(TOKENS.bottomBar.marginHorizontalPx),
+            gap: dp(TOKENS.bottomBar.gapPx),
+            width: '100%',
+            maxWidth: TOKENS.wideRowMaxDp,
+            alignSelf: 'center',
           },
         ]}
       >
@@ -51,8 +58,8 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
             {
               width: btnDp,
               height: btnDp,
-              borderRadius: px(TOKENS.controlRadiusPx),
-              borderWidth: px(TOKENS.controlBorderPx),
+              borderRadius: dp(TOKENS.controlRadiusPx),
+              borderWidth: dp(TOKENS.controlBorderPx),
               borderColor: theme.pillBg,
               backgroundColor: theme.buttonBg,
               opacity: pressed ? 0.85 : 1,
@@ -74,9 +81,9 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
             {
               width: agentW,
               height: barH,
-              borderRadius: px(TOKENS.bottomBar.radiusPx),
-              paddingLeft: px(TOKENS.bottomBar.pillIconInsetPx),
-              borderWidth: px(TOKENS.controlBorderPx),
+              borderRadius: dp(TOKENS.bottomBar.radiusPx),
+              paddingLeft: dp(TOKENS.bottomBar.pillIconInsetPx),
+              borderWidth: dp(TOKENS.controlBorderPx),
               borderColor: theme.pillBg,
               backgroundColor: theme.buttonBg,
               opacity: pressed ? 0.85 : 1,
@@ -92,8 +99,8 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
               styles.agentText,
               {
                 color: theme.agentText,
-                fontSize: px(TOKENS.bottomBar.agentTextSizePx),
-                marginLeft: px(TOKENS.bottomBar.pillIconTextGapPx),
+                fontSize: dp(TOKENS.bottomBar.agentTextSizePx),
+                marginLeft: dp(TOKENS.bottomBar.pillIconTextGapPx),
               },
             ]}
           >
@@ -110,8 +117,8 @@ export function BottomToolbar({ theme, onSearch, onAgent, onCreate }: Props) {
             {
               width: btnDp,
               height: btnDp,
-              borderRadius: px(TOKENS.controlRadiusPx),
-              borderWidth: px(TOKENS.controlBorderPx),
+              borderRadius: dp(TOKENS.controlRadiusPx),
+              borderWidth: dp(TOKENS.controlBorderPx),
               borderColor: theme.pillBg,
               backgroundColor: theme.buttonBg,
               opacity: pressed ? 0.85 : 1,
@@ -136,7 +143,7 @@ const styles = StyleSheet.create({
   toolbar: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 33 / 2.75,
+    justifyContent: 'center',
   },
   circleButton: {
     justifyContent: 'center',
@@ -145,6 +152,7 @@ const styles = StyleSheet.create({
   agentPill: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexShrink: 1,
   },
   agentText: {
     fontSize: 16,

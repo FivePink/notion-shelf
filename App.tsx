@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, useColorScheme } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TopTabBar } from './src/components/TopTabBar';
 import { BottomToolbar } from './src/components/BottomToolbar';
-import { usePx } from './src/config/tokens';
+import { useDp } from './src/config/tokens';
 import { DARK, LIGHT } from './src/config/theme';
 import type { TabId } from './src/config/tabs';
 import { ShelfRuntime } from './src/shelf/contract';
@@ -16,7 +16,8 @@ import { useSlotContent } from './src/shelf/useSlotContent';
 function Shelf() {
   const scheme = useColorScheme();
   const theme = scheme === 'dark' ? DARK : LIGHT;
-  const px = usePx();
+  const dp = useDp();
+  const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<TabId>('home');
   const runtime = useMemo(() => new ShelfRuntime(), []);
   const content = useSlotContent(runtime, DEMO_SLOT);
@@ -32,13 +33,14 @@ function Shelf() {
 
   return (
     <View style={[styles.root, { backgroundColor: theme.pageBg }]}>
-      <View style={{ height: px(80) }} />
+      {/* 顶部占位改用真实状态栏高度，固定 px(80) 会压状态栏（R2-05） */}
+      <View style={{ height: insets.top }} />
       <TopTabBar theme={theme} selected={tab} onSelect={selectTab} />
       <View style={styles.content} testID="contentSlot">
         <SlotView
           content={content}
           theme={theme}
-          px={px}
+          dp={dp}
           onAction={(actionId, contentId) =>
             runtime.emit({ type: 'action.invoke', slot: DEMO_SLOT, actionId, contentId })
           }
