@@ -1,0 +1,12 @@
+{
+  "source": "kit/src",
+  "files": {
+    "components/BottomTabBar.tsx": "c2039e9e339db85d85c78e57eec417b0d520db826f35790d8cd4687a17766fbb",
+    "components/SearchBar.tsx": "775a6da5cbc271901afcd76b9acc0faf4f6ae1cc36109a52a300fe62fdfd0282",
+    "components/TopTabBar.tsx": "9f3b7efba2c83b3b58211e8b892e7546275ce235156f3083bb3bb15a2d53f614",
+    "dp.ts": "ac772a4f3743aef563a38e56f3ce57ea9a65a48ddb384c3d7c3859e0ea5dfac1",
+    "index.ts": "72bd619e5240bfe06f3cc737cc7037023f2b080c15234261b6145eb6a2c468c8",
+    "provider.tsx": "5f7534ea80e8cb6c0f4e2d29dd953a84a06a5893c59fc08e3accb9b7fae2b891",
+    "theme.ts": "d976c179e95ca7e557401bcd91a1a84d1728fc30e3e9e0e08876e690d6fce1c9"
+  }
+}
